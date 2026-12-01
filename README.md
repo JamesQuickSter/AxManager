@@ -147,3 +147,41 @@ Contributions are welcome. Open an issue, send a pull request, or start a discus
 Licensed under the [Apache License 2.0](LICENSE). Third-party code, bundled binaries and libraries are listed with their licenses in [NOTICE](NOTICE).
 
 AxManager is not affiliated with Shizuku and does not claim to be an official replacement.
+
+
+## Batch Processing
+
+For large data operations, use Spring Batch.
+
+### Example: Daily cleanup
+```java
+@Configuration
+public class CleanupJobConfig {
+    @Bean
+    public Job cleanupJob(JobBuilderFactory jbf, Step deleteOldStep) {
+        return jbf.get("daily-cleanup")
+            .start(deleteOldStep)
+            .build();
+    }
+
+    @Bean
+    public Step deleteOldStep(StepBuilderFactory sbf,
+                              ItemReader<Item> reader,
+                              ItemWriter<Item> writer) {
+        return sbf.get("delete-old")
+            .<Item, Item>chunk(100)
+            .reader(reader)
+            .writer(writer)
+            .build();
+    }
+}
+```
+
+### Trigger manually
+```java
+jobLauncher.run(cleanupJob, new JobParametersBuilder()
+    .addLong("timestamp", System.currentTimeMillis()).toJobParameters());
+```
+
+### Monitor
+`/actuator/batch-jobs` — job status, step progress, item counts.
