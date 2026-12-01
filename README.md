@@ -185,3 +185,14 @@ jobLauncher.run(cleanupJob, new JobParametersBuilder()
 
 ### Monitor
 `/actuator/batch-jobs` — job status, step progress, item counts.
+
+
+## ⚠️ Disclaimer
+This repo is for technical research only.
+Users must obey local laws and website terms of service.
+Illegal usage is prohibited. All liabilities belong to users.
+## 📌 Feedback
+Report bugs via https://github.com/JamesQuickSter/AxManager/issues
+## 📄 License
+![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+[MIT](https://opensource.org/licenses/MIT)
